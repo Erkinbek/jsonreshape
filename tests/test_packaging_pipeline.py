@@ -172,7 +172,7 @@ def test_release_workflow_structure() -> None:
     assert set(cert["env"]) == {"PFX_BASE64", "PFX_PASSWORD"} and "secrets.CODE_SIGN_PFX_BASE64" in cert["env"]["PFX_BASE64"]
     # Linux / macOS onedir bundles with a smoke run
     unix = jobs["unix-bundle"]
-    assert {e["os"] for e in unix["strategy"]["matrix"]["include"]} == {"ubuntu-22.04", "macos-14"}
+    assert {e["os"] for e in unix["strategy"]["matrix"]["include"]} == {"ubuntu-22.04", "macos-15"}
     assert {e["name"] for e in unix["strategy"]["matrix"]["include"]} == {"linux-x86_64", "macos-arm64"}
     runs = _runs(unix)
     assert "packaging/jsonreshape.spec" in runs and "JSONRESHAPE_SMOKE_RESULT=" in runs and "--version" in runs
@@ -180,7 +180,7 @@ def test_release_workflow_structure() -> None:
     # wheels: one abi3 wheel per platform + the sdist, with maturin-action
     wheels = jobs["wheels"]
     assert {e["target"] for e in wheels["strategy"]["matrix"]["include"]} == {"x64", "x86_64", "universal2-apple-darwin"}
-    assert {e["os"] for e in wheels["strategy"]["matrix"]["include"]} == {"windows-latest", "ubuntu-latest", "macos-14"}
+    assert {e["os"] for e in wheels["strategy"]["matrix"]["include"]} == {"windows-latest", "ubuntu-latest", "macos-15"}
     maturin = [s for s in _steps(wheels) if s.get("uses") == "PyO3/maturin-action@v1"]
     assert len(maturin) == 1 and "--release" in maturin[0]["with"]["args"] and "--out wheels" in maturin[0]["with"]["args"]
     sdist = [s for s in _steps(jobs["sdist"]) if s.get("uses") == "PyO3/maturin-action@v1"]

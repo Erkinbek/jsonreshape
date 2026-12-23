@@ -2890,7 +2890,7 @@ palette [M], shortcuts in settings [K], "Open with" [K], themes [M], workspace [
   `pyproject.toml` and `rust/Cargo.toml` must agree — `scripts/release_assets.py check-version`), `windows-exe`
   (`build_exe.ps1 -SkipTests -NoInstall -Installer [-Sign]`, smoke tests, `jsonreshape-<v>-windows-x64.zip` +
   `jsonreshape-<v>-setup-x64.exe`; signing only when the secrets `CODE_SIGN_PFX_BASE64` / `CODE_SIGN_PFX_PASSWORD`
-  exist), `unix-bundle` (ubuntu-22.04 → `-linux-x86_64.tar.gz`, macos-14 → `-macos-arm64.tar.gz`; PyInstaller with
+  exist), `unix-bundle` (ubuntu-22.04 → `-linux-x86_64.tar.gz`, macos-15 → `-macos-arm64.tar.gz`; PyInstaller with
   the same spec, smoke: `--version`, `inspect --json`, the GUI with the smoke hook offscreen), `wheels`
   (`PyO3/maturin-action@v1`: one abi3 wheel per platform — win_amd64, manylinux x86_64, macOS universal2 — for
   Python ≥ 3.11) and `sdist`, then `release`: `SHA256SUMS.txt` (sha256sum format), release notes from the
