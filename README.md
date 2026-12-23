@@ -2,7 +2,7 @@
 
 **English** | [O'zbekcha](https://github.com/Erkinbek/jsonreshape/blob/main/README.uz.md) | [Русский](https://github.com/Erkinbek/jsonreshape/blob/main/README.ru.md)
 
-[![CI](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/Erkinbek/jsonreshape/blob/main/LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg) ![Tests: 12,982 passing](https://img.shields.io/badge/tests-12%2C982%20passing-brightgreen.svg)
+[![CI](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/Erkinbek/jsonreshape/blob/main/LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg) ![Tests: 13,041 passing](https://img.shields.io/badge/tests-13%2C041%20passing-brightgreen.svg)
 
 A desktop application and CLI for huge JSON files (from 100 MB to several GB): viewing, search, filtering, sorting,
 conversion, editing, restructuring, statistics, duplicates, JSON Schema, split/merge, repair and comparison.
@@ -101,7 +101,14 @@ Linux x86_64, macOS universal) that works with every Python ≥ 3.11; elsewhere 
 `winget install Erkinbek.jsonreshape`.
 
 The downloads are not code-signed yet: Windows SmartScreen may warn on the first start ("More info" ▸ "Run anyway").
-The program sends nothing over the network, whichever way it is installed.
+
+**Updates.** At its first start the window asks whether it may look for a new version on GitHub at every start
+(Settings ▸ General changes it; **Help ▸ Check for updates…** checks at once). Without your yes nothing is sent; with it
+only the latest release is asked for, nothing about you or your files goes out. A new version is downloaded and installed
+only after you press **Update**: the file's SHA-256 is compared with the one on GitHub, the program closes (unsaved
+changes are asked about), updates itself and opens again. This works for the Windows installer and for the portable
+`.zip` / `.tar.gz` folders; a `pip` installation is told the command. The command line never checks. The transfer uses
+the system's `curl` (Windows 10 1803+, macOS, most Linux systems).
 
 ### `.exe` for Windows (run without installing Python)
 
@@ -122,7 +129,7 @@ GUI window ~0.28 s. Manually:
 .venv\Scripts\python -m PyInstaller --noconfirm --clean --distpath dist --workpath build\pyinstaller packaging\jsonreshape.spec
 .venv\Scripts\python -m pytest -q -m packaging tests\test_packaging.py
 ```
-The program sends nothing over the network (no telemetry and no update check).
+The program never sends your data over the network (no telemetry); see "Updates" above for the only request it can make.
 
 <a id="tez-boshlash-cli"></a>
 ## 2. Quick start (CLI)
@@ -914,7 +921,7 @@ $env:JSONRESHAPE_BACKEND="python"; .venv\Scripts\python -m pytest -q  # with the
 .venv\Scripts\python -m pytest -q -m packaging                     # on the built .exe (run scripts\build_exe.ps1 first)
 ```
 
-Full suite: **12,982 tests** (with the Feather / Arrow IPC export, with the Rust core, ~61 minutes; it was 12,910 at
+Full suite: **13,041 tests** (with the Feather / Arrow IPC export, with the Rust core, ~61 minutes; it was 12,910 at
 the end of stage 7, 12,660 at the end of stage 6, 12,238 at the end of stage 5 and 5,431 at the end of stage 2; plus
 14 `-m packaging` tests on the built `.exe`); the non-GUI part with the pure Python core — 9,394 tests at the end of
 stage 7 (~24 minutes).

@@ -2,7 +2,7 @@
 
 [English](README.md) | **O'zbekcha** | [Русский](README.ru.md)
 
-[![CI](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg) ![Tests: 12,982 passing](https://img.shields.io/badge/tests-12%2C982%20passing-brightgreen.svg)
+[![CI](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg) ![Tests: 13,041 passing](https://img.shields.io/badge/tests-13%2C041%20passing-brightgreen.svg)
 
 Katta JSON fayllar (100 MB dan bir necha GB gacha) bilan ishlash uchun desktop dastur va CLI:
 ko'rish, qidirish, filtrlash, tartiblash, konvertatsiya, tahrirlash, tuzilmani qayta qurish, statistika,
@@ -102,7 +102,16 @@ Rust yadrosini o'zi quradi (Rust bo'lmasa — sof Python yadro). **winget** (win
 `winget install Erkinbek.jsonreshape`.
 
 Yuklamalar hali raqamli imzolanmagan: Windows SmartScreen birinchi ishga tushirishda ogohlantirishi mumkin
-(«Batafsil» ▸ «Baribir ishga tushirish»). Dastur qanday o'rnatilmasin, tarmoqqa hech narsa yubormaydi.
+(«Batafsil» ▸ «Baribir ishga tushirish»).
+
+**Yangilanish.** Oyna birinchi marta ochilganda har safar ishga tushishda GitHub'dan yangi versiyani tekshirishga ruxsat
+so'raydi (Sozlamalar ▸ Umumiy'da o'zgartiriladi; **Yordam ▸ Yangilanishni tekshirish…** darhol tekshiradi). Ruxsatsiz
+hech narsa yuborilmaydi; ruxsat bilan faqat oxirgi reliz so'raladi, siz va fayllaringiz haqida hech narsa ketmaydi. Yangi
+versiya faqat **Yangilash** bosilgandan keyin yuklanadi va o'rnatiladi: faylning SHA-256 yig'indisi GitHub'dagisi bilan
+solishtiriladi, dastur yopiladi (saqlanmagan o'zgarishlar so'raladi), o'zini yangilaydi va qayta ochiladi. Bu Windows
+o'rnatuvchisi va portativ `.zip` / `.tar.gz` papkalari uchun ishlaydi; `pip` bilan o'rnatilganda buyruq ko'rsatiladi.
+Buyruq satri hech qachon tekshirmaydi. Yuklash tizimning `curl` dasturi orqali bo'ladi (Windows 10 1803+, macOS,
+ko'pchilik Linux tizimlari).
 
 ### Windows uchun `.exe` (Python o'rnatmasdan ishlatish)
 
@@ -123,7 +132,7 @@ GUI oynasi ~0,28 s. Qo'lda:
 .venv\Scripts\python -m PyInstaller --noconfirm --clean --distpath dist --workpath build\pyinstaller packaging\jsonreshape.spec
 .venv\Scripts\python -m pytest -q -m packaging tests\test_packaging.py
 ```
-Dastur tarmoqqa hech narsa yubormaydi (telemetriya ham, yangilanish tekshiruvi ham yo'q).
+Dastur ma'lumotlaringizni tarmoqqa hech qachon yubormaydi (telemetriya yo'q); u qila oladigan yagona so'rov yuqoridagi «Yangilanish» bandida.
 
 <a id="tez-boshlash-cli"></a>
 ## 2. Tez boshlash (CLI)
@@ -916,7 +925,7 @@ $env:JSONRESHAPE_BACKEND="python"; .venv\Scripts\python -m pytest -q  # sof Pyth
 .venv\Scripts\python -m pytest -q -m packaging                     # tayyor .exe ustida (avval scripts\build_exe.ps1)
 ```
 
-To'liq to'plam: **12 982 ta test** (Feather / Arrow IPC eksporti bilan, Rust yadro bilan, ~61 daqiqa; 7-bosqich
+To'liq to'plam: **13 041 ta test** (Feather / Arrow IPC eksporti bilan, Rust yadro bilan, ~61 daqiqa; 7-bosqich
 oxirida 12 910 ta, 6-bosqich oxirida 12 660 ta, 5-bosqich oxirida 12 238 ta, 2-bosqich oxirida 5431 ta edi; ustiga
 qurilgan `.exe` uchun 14 ta `-m packaging` testi); sof Python yadro bilan GUI'siz qismi — 7-bosqich oxirida 9 394 ta
 test (~24 daqiqa). `-m packaging`

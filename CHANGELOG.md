@@ -5,6 +5,16 @@ All notable changes to jsonreshape are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-23
+
+The program can update itself, with your permission. Versions before 0.2.0 cannot: install this one by hand.
+
+### Added
+- Updates: with your permission the window looks for a new version on GitHub at every start and, after "Update",
+  downloads it, checks its SHA-256, installs it and opens again (Windows installer, portable `.zip` / `.tar.gz`; a
+  `pip` installation is told the command). Off until you allow it at the first start; Settings ▸ General and
+  Help ▸ "Check for updates…".
+
 ## [0.1.2] — 2026-12-23
 
 The program starts in the system language.
@@ -156,7 +166,8 @@ compare with the state at the end of stage 6 (2026-10-19).
 - The Windows executables and the installer are not code-signed (SmartScreen warns on the first start); the macOS
   bundle is neither signed nor notarized (allow it once in System Settings → Privacy & Security).
 
-[Unreleased]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/Erkinbek/jsonreshape/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Erkinbek/jsonreshape/releases/tag/v0.1.0

@@ -2,7 +2,7 @@
 
 [English](README.md) | [O'zbekcha](README.uz.md) | **Русский**
 
-[![CI](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg) ![Tests: 12,982 passing](https://img.shields.io/badge/tests-12%2C982%20passing-brightgreen.svg)
+[![CI](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml/badge.svg)](https://github.com/Erkinbek/jsonreshape/actions/workflows/ci.yml) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Platforms: Windows, Linux, macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg) ![Tests: 13,041 passing](https://img.shields.io/badge/tests-13%2C041%20passing-brightgreen.svg)
 
 Настольное приложение и CLI для огромных файлов JSON (от 100 MB до нескольких GB): просмотр, поиск, фильтрация,
 сортировка, преобразование, редактирование, перестройка структуры, статистика, дубликаты, JSON Schema,
@@ -103,8 +103,16 @@ py -3.14 -m venv .venv
 winget-pkgs): `winget install Erkinbek.jsonreshape`.
 
 Сборки пока не подписаны кодовой подписью: Windows SmartScreen может предупредить при первом запуске
-(«Подробнее» ▸ «Выполнить в любом случае»). Программа ничего не отправляет по сети, каким бы способом она ни была
-установлена.
+(«Подробнее» ▸ «Выполнить в любом случае»).
+
+**Обновления.** При первом запуске окно спрашивает, можно ли при каждом запуске проверять на GitHub новую версию
+(меняется в «Настройки» ▸ «Общие»; **Справка ▸ Проверить обновления…** проверяет сразу). Без вашего согласия ничего не
+отправляется; с ним запрашивается только последний релиз, данные о вас и ваших файлах не передаются. Новая версия
+загружается и устанавливается только после нажатия **Обновить**: SHA-256 файла сверяется с указанным на GitHub,
+программа закрывается (о несохранённых изменениях спрашивает), обновляется и открывается снова. Это работает для
+установщика Windows и портативных папок `.zip` / `.tar.gz`; при установке через `pip` показывается команда. Командная
+строка никогда не проверяет обновления. Загрузку выполняет системный `curl` (Windows 10 1803+, macOS, большинство
+систем Linux).
 
 ### `.exe` для Windows (запуск без установки Python)
 
@@ -125,7 +133,7 @@ CLI ~0,10 s, окно GUI ~0,28 s. Вручную:
 .venv\Scripts\python -m PyInstaller --noconfirm --clean --distpath dist --workpath build\pyinstaller packaging\jsonreshape.spec
 .venv\Scripts\python -m pytest -q -m packaging tests\test_packaging.py
 ```
-Программа ничего не отправляет по сети (ни телеметрии, ни проверки обновлений).
+Программа никогда не отправляет ваши данные по сети (телеметрии нет); единственный возможный запрос описан выше в пункте «Обновления».
 
 <a id="tez-boshlash-cli"></a>
 ## 2. Быстрый старт (CLI)
@@ -931,7 +939,7 @@ $env:JSONRESHAPE_BACKEND="python"; .venv\Scripts\python -m pytest -q  # с за�
 .venv\Scripts\python -m pytest -q -m packaging                     # на собранном .exe (сначала запустите scripts\build_exe.ps1)
 ```
 
-Полный набор: **12 982 теста** (с экспортом Feather / Arrow IPC, с ядром на Rust, ~61 минута; на конец этапа 7
+Полный набор: **13 041 тест** (с экспортом Feather / Arrow IPC, с ядром на Rust, ~61 минута; на конец этапа 7
 было 12 910, этапа 6 — 12 660, этапа 5 — 12 238, а на конец этапа 2 — 5 431; плюс 14 тестов `-m packaging` на
 собранном `.exe`); часть без GUI с чистым Python-ядром — 9 394 теста на конец этапа 7 (~24 минуты). Тесты `-m packaging`
 пропускаются, когда `dist\jsonreshape` не существует. Тесты GUI выполняются headless (`QT_QPA_PLATFORM=offscreen`).
