@@ -24,7 +24,7 @@ offscreen by `scripts/make_demo_gif.py`.*
 | Light theme | Dark theme |
 
 *The viewer: the tree with type badges and byte sizes on the left, the selected record as text on the right — the real
-window at 1400 × 900 (English UI; Uzbek is the default), rendered offscreen by `scripts/make_screenshots.py`.*
+window at 1400 × 900 (English UI), rendered offscreen by `scripts/make_screenshots.py`.*
 
 | # | Stage | Status |
 |---|---|---|
@@ -247,8 +247,8 @@ Exit codes:
 | `4` | internal error (a short message and the path of the log file) |
 | `5` | data mismatch: `validate` found errors or `diff --exit-code` found differences |
 
-Full options of each command: `jsonreshape COMMAND --help` (in Uzbek; `--lang en` for English, `--lang ru` for
-Russian).
+Full options of each command: `jsonreshape COMMAND --help` (in the system language; `--lang en` for English,
+`--lang ru` for Russian, `--lang uz` for Uzbek).
 In PowerShell and bash, write `$key` in single quotes: `'$key'`.
 
 The original file is **never changed on its own**: all results are written to a separate file under a temporary name
@@ -529,7 +529,8 @@ source file or a file that is open in another tab with unsaved changes.
 ### Settings and logs
 
 **Tools → Settings**: sample size, cache folder and size limit, memory limit, memory for sorting, large node
-thresholds, export defaults, language (Uzbek / English / Russian), theme (follow the system / light / dark), monospace
+thresholds, export defaults, language (Uzbek / English / Russian; until one
+is saved, the system language, or English when it is another one), theme (follow the system / light / dark), monospace
 font and its size.
 Logs: **Tools → Open the logs folder**; every error dialog has "Open log".
 
@@ -823,8 +824,9 @@ while it is being checked.
   the records before the error can be used (`--allow-partial`). A truncated file opens up to the last complete
   record. If a JSON Lines file appears to have been detected with the wrong format, `--format jsonl` is suggested.
 * In JSONL, broken lines are skipped and listed (line number, reason).
-* Messages are in plain language: what happened and how to fix it (Uzbek; `--lang en` — English, `--lang ru` —
-  Russian); OS errors (file in use, read-only, disk full, path not found) are translated too.
+* Messages are in plain language: what happened and how to fix it (in Uzbek, English or Russian: the
+  system language by default, `--lang uz|en|ru` chooses another); OS errors (file in use, read-only,
+  disk full, path not found) are translated too.
 * Logs: `%LOCALAPPDATA%\jsonreshape\logs\jsonreshape.log` (5 MB × 3, rotating); on an internal error the CLI
   shows the log file's path; if the log file cannot be opened, the program keeps working.
 * A file with a JSON error can be **repaired** (GUI: **Repair…** on the error panel, CLI: `jsonreshape repair`):

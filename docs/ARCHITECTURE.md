@@ -410,7 +410,8 @@ core). Formatting styles: dotted `a.b[0]["x y"]`; jsonpath `$.a.b[0]['x y']`; po
 ## 4. Infrastructure
 
 * `i18n.py`: `MESSAGES: dict[str, dict[str, str]]`, `t(key, /, **params)`,
-  `set_language()`, `get_language()`, `has(key)`. Missing language → `en` → key itself.
+  `set_language()`, `get_language()`, `has(key)`, `system_language()` (the display language of the OS: `uz` / `ru`,
+  else `en`; the default of `Settings.language`). Missing language → `en` → key itself.
   `SUPPORTED_LANGUAGES = ("uz", "en", "ru")`; `MESSAGES` keeps exactly `uz` + `en` per key, the Russian texts are
   `i18n_ru.MESSAGES_RU: dict[str, str]` (imported by `t()` on first use with `ru`; a key missing there → `en`).
   `space_grouped()` — True for `uz` / `ru` (numbers `1 234 567,5`), False for `en` (`1,234,567.5`); every count /
@@ -443,7 +444,7 @@ core). Formatting styles: dotted `a.b[0]["x y"]`; jsonpath `$.a.b[0]['x y']`; po
 * `settings.py`: `Settings` dataclass (`sample_size=10000`, `cache_dir=None`,
   `cache_limit_bytes=20 GiB`, `memory_limit_bytes=512 MiB`, `sort_memory_bytes=256 MiB`,
   `large_node_bytes=50 MiB`, `large_node_children=10000`, `head_bytes=4 MiB`,
-  `language="uz"`, `export_indent=2`, `csv_bom=True`, `csv_delimiter=","`,
+  `language=i18n.system_language()`, `export_indent=2`, `csv_bom=True`, `csv_delimiter=","`,
   `array_join_sep=";"`, `xlsx_max_rows=1048576`, `edits_location="appdata"` (`"appdata"` |
   `"beside"`, §12.2), `backup_on_save=True` (§12.7), `undo_limit=1000` (≥ 200, §12.2)),
   `Settings.load()`, `.save()`,

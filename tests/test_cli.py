@@ -1151,7 +1151,10 @@ def test_language_priority(run, tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
 
     missing = tmp_path / "missing.json"
     monkeypatch.delenv("JSONRESHAPE_LANG")
-    assert run("inspect", missing).err.startswith("Xato: Fayl topilmadi")      # default: uz
+    assert run("inspect", missing).err.startswith("Xato: Fayl topilmadi")      # the system language (conftest: uz)
+    monkeypatch.setattr("jsonreshape.i18n.system_language", lambda: "ru")
+    _reset_for_tests()
+    assert run("inspect", missing).err.startswith("Ошибка: ")
     settings_file().write_text(json.dumps({"language": "en"}), encoding="utf-8")
     _reset_for_tests()
     assert run("inspect", missing).err.startswith("Error: File not found")     # settings

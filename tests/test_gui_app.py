@@ -313,6 +313,10 @@ def test_choose_language(monkeypatch) -> None:
     monkeypatch.delenv("JSONRESHAPE_LANG")
     monkeypatch.setattr(settings_mod, "get_settings", lambda: settings_mod.Settings(language="uz"))
     assert app_mod.choose_language() == "uz"
+    monkeypatch.setattr(settings_mod, "get_settings", lambda: settings_mod.Settings())     # nothing saved
+    for system in ("en", "ru", "uz"):
+        monkeypatch.setattr("jsonreshape.i18n.system_language", lambda lang=system: lang)
+        assert app_mod.choose_language() == system
 
 
 def test_app_user_model_id(monkeypatch) -> None:

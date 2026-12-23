@@ -22,6 +22,14 @@ if str(TESTS) not in sys.path:
     sys.path.insert(0, str(TESTS))
 
 
+@pytest.fixture(autouse=True)
+def _uzbek_system(monkeypatch):
+    """``Settings().language`` does not depend on the language of the machine that runs the tests."""
+    from jsonreshape import i18n
+
+    monkeypatch.setattr(i18n, "system_language", lambda: "uz")
+
+
 @pytest.fixture(scope="session", autouse=True)
 def _session_app_home(tmp_path_factory):
     """Safety net: between tests and after a test's teardown (a worker thread that outlives its

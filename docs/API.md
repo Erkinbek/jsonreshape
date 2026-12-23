@@ -486,7 +486,7 @@ JsonReshapeError                       key "error.generic"
 └── repair.UnrepairableError           .report holds the partial RepairReport
 ```
 
-Messages are Uzbek by default; `set_language("en")` switches the whole process to English (the CLI reads
+Messages of the library are Uzbek by default; `set_language("en")` switches the whole process to English (the CLI reads
 `--lang` and `JSONRESHAPE_LANG`, the library does not — call `set_language` yourself).
 `jsonreshape.i18n.t(key, **params)` renders any key.
 
@@ -581,8 +581,8 @@ duplicates, diff), `sort_memory_bytes` 256 MiB, `large_node_bytes` 50 MiB (bigge
 `cache_dir` / `cache_limit_bytes` 20 GiB (index files and prepared copies of gzip / UTF-16 inputs, least
 recently used first), `export_indent` 2, `csv_bom` True, `csv_delimiter` `,`, `array_join_sep` `;`,
 `xlsx_max_rows` 1048576, `edits_location` `appdata` | `beside`, `backup_on_save` True, `undo_limit` 1000,
-`diff_align_max_bytes` 200 MiB, `language` `uz` | `en` (applied by the CLI and the GUI; a library caller
-uses `set_language`).
+`diff_align_max_bytes` 200 MiB, `language` `uz` | `en` | `ru` (default: the system language, `en`
+when it is another one; applied by the CLI and the GUI; a library caller uses `set_language`).
 
 Environment variables: `JSONRESHAPE_HOME` — the app folder (settings, index cache, edit layers, record
 sets, logs; default `%LOCALAPPDATA%\jsonreshape` on Windows, `~/.local/share/jsonreshape` elsewhere);

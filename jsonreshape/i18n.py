@@ -18,10 +18,15 @@ from __future__ import annotations
 
 import os
 import string
+import sys
 import threading
+from collections.abc import Iterable
+from pathlib import Path
 
 SUPPORTED_LANGUAGES = ("uz", "en", "ru")
 DEFAULT_LANGUAGE = "uz"
+#: The interface language when the system language is not a supported one (:func:`system_language`).
+FALLBACK_LANGUAGE = "en"
 
 MESSAGES: dict[str, dict[str, str]] = {
     # ---- common ----
@@ -4698,8 +4703,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "show the versions (jsonreshape, core, Python) and exit",
     },
     "cli.help.lang": {
-        "uz": "til: uz (o'zbekcha, standart), en (inglizcha) yoki ru (ruscha)",
-        "en": "language: uz (Uzbek, default), en (English) or ru (Russian)",
+        "uz": "til: uz (o'zbekcha), en (inglizcha) yoki ru (ruscha); standart: sozlamadagi til, bo'lmasa tizim tili",
+        "en": "language: uz (Uzbek), en (English) or ru (Russian); default: the one in the settings, else the system language",
     },
     "cli.help.backend": {
         "uz": "yadro: auto (Rust bo'lsa Rust), rust yoki python (sekin etalon)",
@@ -12469,6 +12474,63 @@ def set_language(lang: str) -> None:
 
 def get_language() -> str:
     return _language
+
+
+# Windows primary language identifiers (the low 10 bits of a LANGID)
+_WINDOWS_LANGUAGES = {0x43: "uz", 0x09: "en", 0x19: "ru"}
+
+
+def _windows_languages() -> list[str]:
+    import ctypes
+
+    langid = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+    return [_WINDOWS_LANGUAGES.get(langid & 0x3FF, "")]
+
+
+def _macos_languages() -> list[str]:
+    """The preferred languages of the user (an app started from Finder has no ``LANG``)."""
+    import plistlib
+
+    with open(Path.home() / "Library" / "Preferences" / ".GlobalPreferences.plist", "rb") as f:
+        languages = plistlib.load(f).get("AppleLanguages")
+    return [x for x in languages if isinstance(x, str)] if isinstance(languages, list) else []
+
+
+def _posix_languages() -> list[str]:
+    """The message languages of the environment, in gettext's order."""
+    env = os.environ
+    locale = env.get("LC_ALL") or env.get("LC_MESSAGES") or env.get("LANG") or ""
+    if locale.partition(".")[0] in ("", "C", "POSIX"):
+        return []                       # gettext ignores LANGUAGE in the C locale
+    return [*env.get("LANGUAGE", "").split(":"), locale]
+
+
+def _first_supported(tags: Iterable[str]) -> str | None:
+    """The first supported language of locale names such as ``ru_RU.UTF-8`` or ``uz-Latn-UZ``."""
+    for tag in tags:
+        code = tag.strip().lower().replace("_", "-").partition(".")[0].partition("@")[0].partition("-")[0]
+        if code in SUPPORTED_LANGUAGES:
+            return code
+    return None
+
+
+def system_language() -> str:
+    """The supported language closest to the display language of the operating system: ``uz``,
+    ``ru`` or, for every other or unknown language, ``en``. Never raises."""
+    if sys.platform == "win32":
+        sources = [_windows_languages]
+    elif sys.platform == "darwin":
+        sources = [_macos_languages, _posix_languages]
+    else:
+        sources = [_posix_languages]
+    for source in sources:
+        try:
+            tags = source()
+        except Exception:               # an unreadable system setting must not stop the start
+            continue
+        if any(tags):
+            return _first_supported(tags) or FALLBACK_LANGUAGE
+    return FALLBACK_LANGUAGE
 
 
 def has(key: str) -> bool:

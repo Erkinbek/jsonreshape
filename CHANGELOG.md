@@ -5,6 +5,11 @@ All notable changes to jsonreshape are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The GUI and the CLI start in the system language (Uzbek or Russian; English for every other one) until a language
+  is saved in the settings; they always started in Uzbek before. `--lang`, `JSONRESHAPE_LANG` and a saved language
+  win as before ([#1](https://github.com/Erkinbek/jsonreshape/issues/1)).
+
 ## [0.1.1] — 2026-10-23
 
 The first release on PyPI (`pip install jsonreshape`); the program is the same as in 0.1.0.

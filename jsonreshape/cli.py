@@ -94,9 +94,9 @@ Start-up order
 1. stdout/stderr are reconfigured to UTF-8 when they are not a console (redirected output
    keeps Uzbek/Cyrillic text; lone surrogates become ``\\udXXX`` text instead of crashing);
    file logging starts (:func:`jsonreshape.log.setup_logging`).
-2. The language is chosen: ``--lang`` > ``JSONRESHAPE_LANG`` > ``settings.language`` >
-   ``uz`` (``--lang`` is looked up in the raw arguments first, because the parser itself
-   is localized).
+2. The language is chosen: ``--lang`` > ``JSONRESHAPE_LANG`` > ``settings.language``
+   (the system language until one is saved). ``--lang`` is looked up in the raw arguments
+   first, because the parser itself is localized.
 3. The arguments are parsed. Every argparse text is localized: our help texts come from
    :func:`jsonreshape.i18n.t`, and argparse's own phrases ("usage:", "error:", "options", "the
    following arguments are required", "invalid choice", ...) are translated by routing
@@ -456,7 +456,7 @@ from .errors import (
     TooLargeError,
     UserInputError,
 )
-from .i18n import SUPPORTED_LANGUAGES, has, set_language, space_grouped, t
+from .i18n import SUPPORTED_LANGUAGES, has, set_language, space_grouped, system_language, t
 from .tasks import CancelToken, Progress, ProgressInfo, format_bytes, format_duration, parse_size
 
 log = logging.getLogger(__name__)
@@ -1219,7 +1219,7 @@ def _join_dash_values(argv: Sequence[str]) -> list[str]:
 
 
 def _choose_language(cli_value: str | None) -> str:
-    """``--lang`` > ``JSONRESHAPE_LANG`` > ``settings.language`` > ``uz``."""
+    """``--lang`` > ``JSONRESHAPE_LANG`` > ``settings.language`` (default: the system language)."""
     for candidate in (cli_value, os.environ.get("JSONRESHAPE_LANG")):
         if candidate and candidate.strip().lower() in SUPPORTED_LANGUAGES:
             return candidate.strip().lower()
@@ -1231,7 +1231,7 @@ def _choose_language(cli_value: str | None) -> str:
             return language
     except Exception:  # pragma: no cover - settings never raise, but the language must not fail
         log.warning("could not read the language setting", exc_info=True)
-    return "uz"
+    return system_language()
 
 
 # ==================================================================================

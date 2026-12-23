@@ -4,7 +4,7 @@
 :func:`main` checks that PySide6 is installed (a friendly message otherwise), sets up
 logging (rotating file in the logs folder) and the uncaught-exception hooks, logs the
 environment check (in the background), chooses the language (``JSONRESHAPE_LANG`` >
-``Settings.language`` > ``uz``), creates the :class:`QApplication` (High-DPI rounding
+``Settings.language``, by default the system language), creates the :class:`QApplication` (High-DPI rounding
 policy ``PassThrough``, an application icon drawn in code, the Windows AppUserModelID so
 the taskbar groups the windows), applies the theme and the UI font size from the GUI
 state, creates the
@@ -94,7 +94,7 @@ from typing import Any, Callable
 
 from jsonreshape.errors import UserInputError
 from jsonreshape.gui import require_qt
-from jsonreshape.i18n import SUPPORTED_LANGUAGES, set_language
+from jsonreshape.i18n import SUPPORTED_LANGUAGES, set_language, system_language
 
 log = logging.getLogger(__name__)
 
@@ -136,7 +136,7 @@ GC_IGNORED_THREADS = ("jsonreshape-schema-io", "jsonreshape-gc-restore", "jsonre
 
 
 def choose_language() -> str:
-    """``JSONRESHAPE_LANG`` > ``Settings.language`` > ``uz`` (like the CLI)."""
+    """``JSONRESHAPE_LANG`` > ``Settings.language`` (default: the system language), like the CLI."""
     env = (os.environ.get("JSONRESHAPE_LANG") or "").strip().lower()
     if env in SUPPORTED_LANGUAGES:
         return env
@@ -148,7 +148,7 @@ def choose_language() -> str:
             return language
     except Exception:
         log.warning("could not read the language setting", exc_info=True)
-    return "uz"
+    return system_language()
 
 
 def set_app_user_model_id(app_id: str = APP_USER_MODEL_ID) -> bool:

@@ -25,7 +25,7 @@ ostidagi soat — haqiqiy vaqt (faqat filtr 8 baravar tezlashtirib ko'rsatilgan,
 | Yorug' mavzu | Qorong'i mavzu |
 
 *Ko'ruvchi: chapda tur belgilari va bayt hajmlari bilan daraxt, o'ngda tanlangan yozuv matni — haqiqiy oyna, 1400 × 900
-(inglizcha interfeys; standart til o'zbekcha), `scripts/make_screenshots.py` bilan ekransiz chizilgan.*
+(inglizcha interfeys), `scripts/make_screenshots.py` bilan ekransiz chizilgan.*
 
 | # | Bosqich | Holat |
 |---|---|---|
@@ -248,8 +248,8 @@ Chiqish kodlari:
 | `4` | ichki xato (qisqa xabar va log faylining yo'li) |
 | `5` | ma'lumot mos emas: `validate` xato topdi yoki `diff --exit-code` farq topdi |
 
-Har bir buyruqning to'liq parametrlari: `jsonreshape BUYRUQ --help` (o'zbekcha; `--lang en` — inglizcha, `--lang ru` —
-ruscha).
+Har bir buyruqning to'liq parametrlari: `jsonreshape BUYRUQ --help` (tizim tilida; `--lang uz` — o'zbekcha,
+`--lang en` — inglizcha, `--lang ru` — ruscha).
 PowerShell va bash'da `$key` ni bitta tirnoqda yozing: `'$key'`.
 
 Asl fayl **o'z-o'zidan hech qachon o'zgartirilmaydi**: barcha natijalar alohida faylga vaqtinchalik nom bilan
@@ -532,7 +532,8 @@ hech qachon manba fayl yoki boshqa tabda saqlanmagan o'zgarishlar bilan ochiq fa
 ### Sozlamalar va loglar
 
 **Asboblar → Sozlamalar**: namuna hajmi, kesh papkasi va hajm chegarasi, xotira chegarasi, tartiblash xotirasi, katta
-tugun chegaralari, eksport standartlari, til (o'zbekcha / inglizcha / ruscha), mavzu (tizimga ergashish / yorug' /
+tugun chegaralari, eksport standartlari, til (o'zbekcha / inglizcha / ruscha; saqlanmaguncha
+tizim tili, u boshqa til bo'lsa inglizcha), mavzu (tizimga ergashish / yorug' /
 qorong'i), monospace shrift va o'lchami. Loglar: **Asboblar → Loglar papkasi**; har xato oynasida «Logni ochish».
 
 ### Klaviatura
@@ -826,8 +827,8 @@ ikki baravari joy egallaydi.
   bo'lgan yozuvlar ishlatilishi mumkin (`--allow-partial`). Kesilgan fayl oxirgi to'liq yozuvgacha ochiladi.
   JSON Lines faylda format noto'g'ri aniqlangani sezilsa, `--format jsonl` taklif qilinadi.
 * JSONL'da buzuq qatorlar o'tkazib yuboriladi va ro'yxati (qator raqami, sabab) chiqadi.
-* Xabarlar oddiy tilda: nima bo'ldi va qanday tuzatish kerak (o'zbekcha, `--lang en` — inglizcha, `--lang ru` —
-  ruscha); OS xatolari (fayl band, faqat o'qish uchun, disk to'lgan, yo'l topilmadi) ham tarjima qilingan.
+* Xabarlar oddiy tilda: nima bo'ldi va qanday tuzatish kerak (o'zbekcha, inglizcha yoki ruscha: standart
+  bo'yicha tizim tilida, `--lang uz|en|ru` boshqasini tanlaydi); OS xatolari (fayl band, faqat o'qish uchun, disk to'lgan, yo'l topilmadi) ham tarjima qilingan.
 * Loglar: `%LOCALAPPDATA%\jsonreshape\logs\jsonreshape.log` (5 MB × 3 aylanma); ichki xatoda CLI log faylining
   yo'lini ko'rsatadi; log faylini ochib bo'lmasa, dastur ishlashda davom etadi.
 * JSON xatosi bor faylni **ta'mirlash** mumkin (GUI: xato panelidagi «Ta'mirlash…», CLI: `jsonreshape repair`):

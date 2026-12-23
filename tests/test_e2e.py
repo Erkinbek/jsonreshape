@@ -38,6 +38,7 @@ def child_env(home: Path, **extra: str) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items()
            if k not in ("PYTHONIOENCODING", "PYTHONUTF8", "JSONRESHAPE_LANG", "NO_COLOR", "PYTHONLEGACYWINDOWSSTDIO")}
     env["JSONRESHAPE_HOME"] = str(home)
+    env["JSONRESHAPE_LANG"] = "uz"      # not the language of the machine
     env.update(extra)
     return env
 

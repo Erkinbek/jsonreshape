@@ -41,12 +41,13 @@ import json
 import logging
 import os
 import threading
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 from typing import Any, Union
 
 from .appdirs import settings_file
 from .errors import JsonReshapeError, UserInputError
+from . import i18n
 from .i18n import SUPPORTED_LANGUAGES, t
 
 log = logging.getLogger(__name__)
@@ -84,7 +85,8 @@ class Settings:
       string: the "Kesh papkasi". Index files go there, big work files (prepared copies,
       sort runs, XLSX staging) to ``<cache_dir>/tmp`` (``appdirs.work_dir``); a folder
       that cannot be used falls back to the default one with a warning;
-    * ``language``: ``"uz"`` or ``"en"``;
+    * ``language``: ``"uz"``, ``"en"`` or ``"ru"``; the default is the system language
+      (:func:`jsonreshape.i18n.system_language`), so it applies until a choice is saved;
     * ``export_indent``: ``None`` (compact), an integer 0..16 or ``"\\t"``;
     * ``csv_bom``: bool; ``csv_delimiter``: one character other than ``"``, CR, LF;
     * ``array_join_sep``: 1..16 characters without CR/LF;
@@ -107,7 +109,7 @@ class Settings:
     large_node_bytes: int = 50 * MiB
     large_node_children: int = 10000
     head_bytes: int = 4 * MiB
-    language: str = "uz"
+    language: str = field(default_factory=lambda: i18n.system_language())
     export_indent: int | str | None = 2
     csv_bom: bool = True
     csv_delimiter: str = ","
