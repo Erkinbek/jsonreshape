@@ -504,6 +504,9 @@ class MainWindow(QMainWindow):
         from jsonreshape.gui.workspace import WorkspaceController
 
         self.workspaces = WorkspaceController(self)
+        from jsonreshape.gui.updates import UpdateController
+
+        self.updates = UpdateController(self)
         self._create_docks()
         self._create_actions()
         self._create_menus()
@@ -1611,6 +1614,7 @@ class MainWindow(QMainWindow):
         self._act("settings", t("gui.main.act.settings"), self.show_settings)
         self._act("open_logs", t("gui.main.act.open_logs"), self.open_logs)
         self._act("environment", t("gui.main.act.environment"), self.show_environment)
+        self._act("check_updates", t("gui.updates.action"), lambda: self.updates.check(), tip=t("gui.updates.action.tip"))
         self._act("about", t("gui.main.act.about"), self.show_about)
         # stage 6 (§15.0): the command palette (window level: it opens from the docks too)
         self._act("palette", t("gui.palette.action"), self.show_palette, shortcut="Ctrl+Shift+P",
@@ -1748,6 +1752,8 @@ class MainWindow(QMainWindow):
             tools.addAction(a[key])
 
         help_menu = menu("help", t("gui.main.menu.help"))
+        help_menu.addAction(a["check_updates"])
+        help_menu.addSeparator()
         help_menu.addAction(a["about"])
 
     def _create_toolbar(self) -> None:

@@ -23,7 +23,7 @@ What the library guarantees, whatever you call:
   that has unsaved edits in a running jsonreshape is never overwritten. A source file that another program
   changed while it was being read raises `FileChangedError` before any result is committed; a file that
   only *grew* (an active log) is read as the snapshot of open time.
-* **Offline.** Nothing in the package touches the network.
+* **Offline.** Nothing in the package touches the network, except the window's update check when the user allowed it.
 * **Threads.** A `Document` may be read from several threads at once (every thread gets its own file
   handle); the index can be built in a background thread (`Document.start_index`) and a `RecordSet` can be
   read while it is still being filled. An `EditSession` serializes its commands with an internal lock.

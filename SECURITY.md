@@ -13,8 +13,13 @@ if you wish.
 
 ## What the program does and does not do
 
-* jsonreshape works **offline**: it never sends anything over the network — no telemetry, no update checks, no
-  remote loading. URLs found in data are opened in the browser only after an explicit confirmation.
+* jsonreshape works **offline**: it never sends your data over the network — no telemetry, no remote loading. The only
+  request it can make is the update check of the window, off until you allow it: it reads the latest release of this
+  repository from GitHub (HTTPS, the system's `curl`, nothing about you in the request). An update is downloaded and
+  installed only after you confirm it, and only when its size and SHA-256 are the ones GitHub publishes for the file.
+  The files are not code-signed yet, so this protects against a damaged or replaced download, not against a
+  compromised GitHub account.
+  URLs found in data are opened in the browser only after an explicit confirmation.
 * The original file is never modified in place; saves and exports write a new file and rename it atomically.
 * Filters and bulk operations are evaluated by the program's own parser — there is no `eval` / `exec` of user
   input (a static test enforces it).

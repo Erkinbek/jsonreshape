@@ -16,6 +16,8 @@
 ; optional desktop shortcut, optionally the folder on the user's PATH (for the command line; the uninstaller removes
 ; it again), and the uninstaller. Nothing else is written: no file associations (the program's Settings > General
 ; "Open with" does that per user, jsonreshape/gui/osintegration.py), no services, no network access.
+; An update started by the program (jsonreshape/updater.py) runs it with /SILENT /WAITPID=<pid> /RELAUNCH=1: it waits
+; for that process to end and starts the new version when it is done.
 ;
 ; AppId is fixed (generated once, 2026-10-20) so that every version upgrades the same installation; the uninstall
 ; registry key "{AppId}_is1" is the ProductCode of the winget manifests (packaging/winget).
@@ -112,6 +114,8 @@ Root: HKCU; Subkey: "Environment"; ValueType: expandsz; ValueName: "Path"; Value
 
 [Run]
 Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+; an update the program started itself (jsonreshape/updater.py: /SILENT /WAITPID=<pid> /RELAUNCH=1)
+Filename: "{app}\{#AppExeName}"; Flags: nowait runasoriginaluser; Check: RelaunchRequested
 
 ; The program's own data (%LOCALAPPDATA%\jsonreshape: settings, logs, caches, edit layers) is the user's and is not
 ; deleted by the uninstaller.
@@ -119,6 +123,37 @@ Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(
 [Code]
 const
   EnvironmentKey = 'Environment';
+  SYNCHRONIZE = $00100000;
+
+function OpenProcess(DesiredAccess: DWORD; InheritHandle: BOOL; ProcessId: DWORD): THandle;
+  external 'OpenProcess@kernel32.dll stdcall';
+function WaitForSingleObject(Handle: THandle; Milliseconds: DWORD): DWORD;
+  external 'WaitForSingleObject@kernel32.dll stdcall';
+function CloseHandle(Handle: THandle): BOOL;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+function RelaunchRequested: Boolean;
+begin
+  Result := WizardSilent and (ExpandConstant('{param:RELAUNCH|0}') = '1');
+end;
+
+{ an update: the program that started this setup is still closing, its files are in use until it ended }
+function InitializeSetup: Boolean;
+var
+  Pid: Integer;
+  Process: THandle;
+begin
+  Result := True;
+  Pid := StrToIntDef(ExpandConstant('{param:WAITPID|0}'), 0);
+  if Pid <= 0 then
+    exit;
+  Process := OpenProcess(SYNCHRONIZE, False, Pid);
+  if Process <> 0 then
+  begin
+    WaitForSingleObject(Process, 60000);
+    CloseHandle(Process);
+  end;
+end;
 
 function NeedsAddPath(Param: string): Boolean;
 var

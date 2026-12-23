@@ -18,7 +18,8 @@ Every user-facing text (CLI output, error messages, GUI) goes through
 * No `eval`, `exec`, builtin `compile`, `pickle.loads` of untrusted data, or `__import__`
   tricks anywhere in `jsonreshape/` (a test scans the AST). `re.compile` is fine.
 * No networking: never import `socket`, `urllib.request`, `http.client`, `requests`,
-  `ssl` in `jsonreshape/` (a test scans imports).
+  `ssl` in `jsonreshape/` (a test scans imports). The one exception to "offline" is the update the user allowed
+  (§16.3): `updater.py` runs the system's `curl`.
 * No `print` in library code. Use `log = logging.getLogger(__name__)`.
 * Source data files are opened only through `jsonreshape.fileio.open_shared()` (Windows:
   share read/write/delete, long paths). Never load a whole data file into memory.
@@ -2932,6 +2933,21 @@ palette [M], shortcuts in settings [K], "Open with" [K], themes [M], workspace [
   statically — workflows parsed with PyYAML, actions pinned, jobs / markers / timeouts, the `.iss` sections and
   defines, the build script's switches and its PowerShell parse, the winget fill, the release helpers on temporary
   folders, the spec guards, and the built wheel / sdist metadata when `build/wheels` exists.
+
+### 16.3 Updates (2026-12-23)
+
+* `jsonreshape/updater.py` (Qt-free; its docstring is authoritative), `jsonreshape/gui/updates.py` (`window.updates`).
+* Permissions: `update_check` in the GUI state (`""` → the first start asks, `"on"`, `"off"`), then one question per new
+  version (Update / Release page / Skip → `update_skip` / Later). The CLI never checks.
+* `releases/latest` of the GitHub API (no drafts, no pre-releases) through the system's `curl`: HTTPS only, no `.curlrc`,
+  absolute path on Windows. So the build still ships no `ssl`, and the network-import tests stay as they are. An asset is
+  accepted only with the expected URL, size and `sha256:` digest.
+* `installer` kind (the uninstall key's `InstallLocation` is the program folder): the setup program with `/SILENT
+  /WAITPID /RELAUNCH=1 /DIR` and the scope of the installation. `portable`: the new version, unpacked in
+  `app_home()/updates`, runs `--finish-update <job>`: waits for the old process, copies itself next to the program,
+  swaps by renames (rolled back on an error, shown at the next start), starts the new program. `package`: the `pip`
+  command is shown.
+* The job file and the installer switches are a contract between two versions: the old one writes, the new one reads.
 
 ### 16.2 The first CI run (2026-10-23)
 

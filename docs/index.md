@@ -24,7 +24,7 @@ faster, and the strip says so.*
   ready in about **3 seconds**; 10 million records sort in **77 seconds** using under 400 MB of RAM.
 - **The original file is never changed.** Edits live in a separate layer; saving atomically
   replaces the file, keeping a `.bak` backup by default.
-- **Offline and private.** No telemetry and no network access — your data never leaves your machine.
+- **Offline and private.** No telemetry — your data never leaves your machine. New versions are looked for only if you allow it.
 - **Fast core, friendly tools.** A Rust core with a pure-Python fallback, a PySide6 desktop
   window, and a scriptable CLI.
 

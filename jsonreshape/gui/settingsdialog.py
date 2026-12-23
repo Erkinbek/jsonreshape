@@ -538,6 +538,10 @@ class SettingsDialog(QDialog):
             self.restore_combo.addItem(t(f"gui.settings.restore_session.{mode}"), mode)
         self.restore_combo.setToolTip(t("gui.settings.restore_session.tip"))
         form.addRow(t("gui.settings.restore_session") + ":", self.restore_combo)
+        self.update_check = QCheckBox(t("gui.settings.update_check"), page)
+        self.update_check.setObjectName("update_check")
+        self.update_check.setToolTip(t("gui.settings.update_check.tip"))
+        form.addRow("", self.update_check)
 
     def restore_value(self) -> str:
         """The chosen ``restore_session`` (``always`` | ``ask`` | ``never``; saved with "Saqlash")."""
@@ -642,7 +646,8 @@ class SettingsDialog(QDialog):
         """Fill the form from ``settings`` and the GUI state (or ``gui``)."""
         state = self.app.state
         gui = gui if gui is not None else {key: state.get(key) for key in ("theme", "mono_font", "mono_size",
-                                                                          "ui_size", "restore_session")}
+                                                                          "ui_size", "restore_session",
+                                                                          "update_check")}
         self._loading = True
         ints = {name: int(getattr(settings, name)) for name in self._int_rows}
         self._loaded_ints = {name: value for name, value in ints.items() if value > self._fields[name].maximum()}
@@ -673,6 +678,7 @@ class SettingsDialog(QDialog):
             self.ui_size_spin.setValue(_int_or_zero(gui.get("ui_size")))
             restore = gui.get("restore_session")          # stage 6: unset / unknown = the default
             self._select(self.restore_combo, restore if self.restore_combo.findData(restore) >= 0 else "always")
+            self.update_check.setChecked(gui.get("update_check") == "on")
         finally:
             self._loading = False
         self._changed()
@@ -921,6 +927,8 @@ class SettingsDialog(QDialog):
         for key, value in gui.items():
             state.set(key, value)
         state.set("restore_session", self.restore_value())     # stage 6 (§15.0): the start-up choice
+        if self.update_check.isChecked() or state.get("update_check"):      # (unset: the next start asks)
+            state.set("update_check", "on" if self.update_check.isChecked() else "off")
         self.keys_page.apply()          # stage 6: the keys, applied to the window at once (gui_state["shortcuts"])
         save_state = getattr(self.app, "save_state", None)
         if save_state is not None:

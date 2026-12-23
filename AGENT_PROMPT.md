@@ -25,7 +25,7 @@ Belgilar: **[M]** majburiy, **[K]** kerak (iloji bo'lsa albatta), **[I]** ixtiyo
 3. **Hamma ro'yxatlar virtual.** Daraxt ham, jadval ham, natijalar ham faqat ekrandagi qatorlarni chizadi. 100 million yozuv ham silliq aylansin.
 4. **Asl fayl hech qachon o'zgarmaydi.** Tahrirlar alohida qatlamda (patch) saqlanadi. "Saqlash" yangi faylni streaming bilan yozadi va oxirida atomik almashtiradi (ixtiyoriy `.bak` zaxira bilan). "Boshqacha saqlash" ham bor.
 5. **Har bir amal uchun Undo/Redo** (kamida 200 qadam). Ommaviy amallar ham kiradi.
-6. **Offline.** Dastur tarmoqqa hech narsa yubormaydi: telemetriya ham, yangilanish tekshiruvi ham yo'q.
+6. **Offline.** Dastur tarmoqqa hech narsa yubormaydi: telemetriya yo'q. Yagona istisno (2026-12-23): foydalanuvchi ruxsat bersa, GitHub'dan yangi reliz tekshiriladi va uning tasdig'i bilan o'rnatiladi (`updater.py`).
 7. **Windows birinchi darajali.**
    - uzun yo'llar, tarmoq disklari;
    - faylni eksklyuziv bloklamaslik (shared read);

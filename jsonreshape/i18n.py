@@ -11618,6 +11618,14 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "How many steps Undo (Ctrl+Z) can go back (at least 200). Older steps stay applied; they just "
         "can no longer be undone.",
     },
+    "gui.settings.update_check": {
+        "uz": "Ishga tushganda yangi versiyani GitHub'da tekshirish",
+        "en": "Look for a new version on GitHub at start",
+    },
+    "gui.settings.update_check.tip": {
+        "uz": "Faqat oxirgi reliz haqidagi ma'lumot so'raladi, siz haqingizda hech narsa yuborilmaydi; o'rnatishdan oldin har doim so'raladi",
+        "en": "Only the latest release is asked for, nothing about you is sent; you are always asked before anything is installed",
+    },
     "gui.settings.startup": {"uz": "Ishga tushirish", "en": "Start-up"},
     "gui.settings.restore_session": {"uz": "Oxirgi sessiyani tiklash", "en": "Restore the last session"},
     "gui.settings.restore_session.always": {"uz": "Har doim", "en": "Always"},
@@ -12443,8 +12451,150 @@ MESSAGES: dict[str, dict[str, str]] = {
     "gui.main.env.title": {"uz": "Muhit haqida", "en": "Environment"},
     "gui.main.about.title": {"uz": "Dastur haqida", "en": "About"},
     "gui.main.about.text": {
-        "uz": "JSON Reshape {version}\nKatta JSON fayllarni ko'rish, qidirish, filtrlash va eksport qilish uchun.\n\nTezkor yadro: {backend}\n\nDastur to'liq oflayn ishlaydi: hech qanday ma'lumot tarmoqqa yuborilmaydi, telemetriya ham, yangilanish tekshiruvi ham yo'q.\n\n© 2026 Erkin Pardayev · github.com/Erkinbek · Telegram: @ErkinPardayev\nLitsenziya: Apache License 2.0. Claude Opus 5.5 yordamida yaratilgan.",
-        "en": "JSON Reshape {version}\nView, search, filter and export huge JSON files.\n\nFast core: {backend}\n\nThe program works fully offline: nothing is sent over the network, there is no telemetry and no update check.\n\n© 2026 Erkin Pardayev · github.com/Erkinbek · Telegram: @ErkinPardayev\nLicense: Apache License 2.0. Built with Claude Opus 5.5.",
+        "uz": "JSON Reshape {version}\nKatta JSON fayllarni ko'rish, qidirish, filtrlash va eksport qilish uchun.\n\nTezkor yadro: {backend}\n\nDastur oflayn ishlaydi: ma'lumotlaringiz tarmoqqa yuborilmaydi, telemetriya yo'q. Yangi versiya GitHub'da faqat sizning ruxsatingiz bilan tekshiriladi.\n\n© 2026 Erkin Pardayev · github.com/Erkinbek · Telegram: @ErkinPardayev\nLitsenziya: Apache License 2.0. Claude Opus 5.5 yordamida yaratilgan.",
+        "en": "JSON Reshape {version}\nView, search, filter and export huge JSON files.\n\nFast core: {backend}\n\nThe program works offline: your data is never sent over the network and there is no telemetry. New versions are looked for on GitHub only with your permission.\n\n© 2026 Erkin Pardayev · github.com/Erkinbek · Telegram: @ErkinPardayev\nLicense: Apache License 2.0. Built with Claude Opus 5.5.",
+    },
+    # ---- updates ----
+    "updates.error.no_curl": {
+        "uz": "Yangilanishni tekshirib bo'lmadi: tizimda curl dasturi topilmadi.",
+        "en": "Could not check for updates: the system has no curl program.",
+    },
+    "updates.error.no_curl.hint": {
+        "uz": "Yangi versiyani github.com/Erkinbek/jsonreshape/releases sahifasidan yuklab oling.",
+        "en": "Download new versions from github.com/Erkinbek/jsonreshape/releases.",
+    },
+    "updates.error.network": {
+        "uz": "GitHub bilan bog'lanib bo'lmadi: {detail}",
+        "en": "Could not reach GitHub: {detail}",
+    },
+    "updates.error.network.hint": {
+        "uz": "Internet aloqasini tekshirib, qayta urinib ko'ring.",
+        "en": "Check the internet connection and try again.",
+    },
+    "updates.error.reply": {
+        "uz": "GitHub'dan kutilmagan javob keldi.",
+        "en": "GitHub sent an unexpected reply.",
+    },
+    "updates.error.reply.hint": {
+        "uz": "Birozdan keyin qayta urinib ko'ring.",
+        "en": "Try again later.",
+    },
+    "updates.error.checksum": {
+        "uz": "Yuklangan {name} fayli GitHub'dagi nusxasiga mos kelmadi va o'rnatilmadi.",
+        "en": "The downloaded file {name} does not match the one on GitHub and was not installed.",
+    },
+    "updates.error.checksum.hint": {
+        "uz": "Qayta urinib ko'ring; takrorlansa, yangi versiyani relizlar sahifasidan yuklab oling.",
+        "en": "Try again; if it happens again, download the new version from the releases page.",
+    },
+    "updates.error.archive": {
+        "uz": "Yangilanish arxivida dastur fayllari topilmadi.",
+        "en": "The update archive does not contain the program.",
+    },
+    "updates.error.no_file": {
+        "uz": "Bu relizda shu kompyuterga mos fayl yo'q.",
+        "en": "This release has no file for this computer.",
+    },
+    "updates.error.not_writable": {
+        "uz": "Dastur papkasiga yozib bo'lmaydi: {folder}",
+        "en": "The program folder is not writable: {folder}",
+    },
+    "updates.error.not_writable.hint": {
+        "uz": "Yangi versiyani relizlar sahifasidan yuklab, qo'lda almashtiring.",
+        "en": "Download the new version from the releases page and replace the folder by hand.",
+    },
+    "updates.error.running": {
+        "uz": "Dasturning boshqa oynasi yoki buyrug'i ishlab turibdi.",
+        "en": "Another window or command of the program is running.",
+    },
+    "updates.error.running.hint": {
+        "uz": "Ularni yopib, yangilashni qayta boshlang.",
+        "en": "Close them and start the update again.",
+    },
+    "updates.error.disk": {
+        "uz": "Yangilanishni diskka yozib bo'lmadi: {detail}",
+        "en": "Could not write the update to the disk: {detail}",
+    },
+    # ---- gui.updates ----
+    "gui.updates.title": {
+        "uz": "Yangilanishlar",
+        "en": "Updates",
+    },
+    "gui.updates.action": {
+        "uz": "Yangilanishni &tekshirish…",
+        "en": "Check for &updates…",
+    },
+    "gui.updates.action.tip": {
+        "uz": "GitHub'da dasturning yangi versiyasi bor-yo'qligini hozir tekshiradi",
+        "en": "Look for a new version of the program on GitHub now",
+    },
+    "gui.updates.task.check": {
+        "uz": "Yangilanish tekshirilmoqda",
+        "en": "Checking for updates",
+    },
+    "gui.updates.task.download": {
+        "uz": "{version} versiyasi yuklanmoqda",
+        "en": "Downloading version {version}",
+    },
+    "gui.updates.permission": {
+        "uz": "Dastur har safar ishga tushganda GitHub'da yangi versiya bor-yo'qligini tekshirsinmi?\n\nFaqat oxirgi reliz haqidagi ma'lumot so'raladi: fayllaringiz ham, siz haqingizdagi ma'lumot ham yuborilmaydi. Yangi versiya sizning ruxsatingizsiz o'rnatilmaydi. Buni Sozlamalar oynasida o'zgartirish mumkin.",
+        "en": "Look for a new version on GitHub every time the program starts?\n\nOnly the latest release is asked for: neither your files nor anything about you is sent. A new version is never installed without your permission. You can change this in the settings.",
+    },
+    "gui.updates.permission.yes": {
+        "uz": "Ha, tekshirilsin",
+        "en": "Yes, check",
+    },
+    "gui.updates.permission.no": {
+        "uz": "Yo'q",
+        "en": "No",
+    },
+    "gui.updates.none": {
+        "uz": "Sizda eng yangi versiya o'rnatilgan: {version}.",
+        "en": "You have the latest version: {version}.",
+    },
+    "gui.updates.available": {
+        "uz": "Yangi versiya chiqdi: {version}. Sizdagi versiya: {current}.",
+        "en": "Version {version} is available. You have {current}.",
+    },
+    "gui.updates.available.install": {
+        "uz": "Yangilansinmi? {size} yuklab olinadi, so'ng dastur qayta ishga tushadi.",
+        "en": "Update? {size} will be downloaded, then the program restarts.",
+    },
+    "gui.updates.available.package": {
+        "uz": "Dastur Python paketi sifatida o'rnatilgan, uni shu buyruq bilan yangilang:\n{command}",
+        "en": "The program is installed as a Python package; update it with:\n{command}",
+    },
+    "gui.updates.available.manual": {
+        "uz": "Bu kompyuter uchun avtomatik yangilanish yo'q, yangi versiyani relizlar sahifasidan yuklab oling.",
+        "en": "There is no automatic update for this computer; download the new version from the releases page.",
+    },
+    "gui.updates.update": {
+        "uz": "Yangilash",
+        "en": "Update",
+    },
+    "gui.updates.page": {
+        "uz": "Relizlar sahifasi",
+        "en": "Release page",
+    },
+    "gui.updates.skip": {
+        "uz": "Bu versiyani o'tkazib yuborish",
+        "en": "Skip this version",
+    },
+    "gui.updates.later": {
+        "uz": "Keyinroq",
+        "en": "Later",
+    },
+    "gui.updates.ready": {
+        "uz": "{version} versiyasi o'rnatishga tayyor. Dastur yopilib, yangilanadi va qayta ochiladi. Saqlanmagan o'zgarishlar bo'lsa, avval so'raladi.",
+        "en": "Version {version} is ready to install. The program closes, updates itself and opens again. You are asked about unsaved changes first.",
+    },
+    "gui.updates.restart": {
+        "uz": "Hozir yangilash",
+        "en": "Update now",
+    },
+    "gui.updates.failed": {
+        "uz": "Yangilab bo'lmadi, avvalgi versiya saqlab qolindi.\n\n{detail}",
+        "en": "The update failed; the previous version was kept.\n\n{detail}",
     },
 }
 

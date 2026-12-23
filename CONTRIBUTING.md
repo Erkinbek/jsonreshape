@@ -42,7 +42,8 @@ Without Rust the pure-Python core is used (`JSONRESHAPE_BACKEND=python`): everyt
 * The original file is never modified; every output is written to a temporary file and renamed atomically.
 * No file is ever loaded whole into memory: work on byte ranges of the index, stream everything else.
 * Numbers are exact: JSON number text is never re-serialized through `float`.
-* The program is offline: no network access, no telemetry, no update checks.
+* The program is offline: no telemetry, no network access except the update check the user allowed
+  (`jsonreshape/updater.py`, through the system's `curl`).
 * Every user-visible text goes through `jsonreshape.i18n.t()` with both `uz` and `en` entries (a test enforces it);
   texts of a module live in that module's section of `i18n.py`.
 * The Rust core and the pure-Python core must give identical results (`tests/test_core*.py` compare them).

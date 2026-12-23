@@ -598,11 +598,14 @@ def main(argv: list[str] | None = None, *, run: bool = True) -> Any:
     from jsonreshape.gui.context import AppContext
     from jsonreshape.gui.mainwindow import MainWindow
     from jsonreshape.log import install_excepthooks, setup_logging
+    from jsonreshape.updater import FINISH_OPTION, finish_update
 
     args = list(sys.argv[1:] if argv is None else argv)
     setup_logging()
     install_excepthooks()
     log.info("starting the viewer (jsonreshape %s)", __version__)
+    if len(args) == 2 and args[0] == FINISH_OPTION:     # the second half of a portable update
+        return finish_update(args[1])
     threading.Thread(target=_log_environment, name="jsonreshape-env-check", daemon=True).start()
     set_language(choose_language())
 
@@ -652,6 +655,7 @@ def main(argv: list[str] | None = None, *, run: bool = True) -> Any:
     window.show()
     if not run:
         return window
+    window.updates.at_start()
     try:
         code = app.exec()
     finally:

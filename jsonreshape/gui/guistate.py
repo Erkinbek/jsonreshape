@@ -79,6 +79,9 @@ DEFAULTS: dict[str, Any] = {
     "palette_recent": [],          # gui/palette.py: ids of the commands run from the palette, most recent first
     "shortcuts": {},               # gui/keymap.py: the user's keys {action id: ["Ctrl+Alt+E", ...]}
     "restore_session": "always",   # gui/sessionstore.py RESTORE_KEY: "always" | "ask" | "never"
+    # gui/updates.py: "" = not asked yet, "on" | "off"; the version not to offer again
+    "update_check": "",
+    "update_skip": "",
 }
 
 

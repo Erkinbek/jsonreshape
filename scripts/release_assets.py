@@ -203,7 +203,8 @@ def release_notes(version: str, changelog_text: str, assets: list[Path] | None =
         for p in files:
             out.append(f"| `{p.name}` | {_human_size(p.stat().st_size)} | `{sha256_file(p)}` |")
         out.append("")
-    out += ["jsonreshape is offline: no telemetry, no update check. Windows SmartScreen may warn about a download "
+    out += ["jsonreshape is offline: no telemetry; it looks for new versions only if you allow it. Windows SmartScreen may "
+            "warn about a download "
             "that is not code-signed (\"More info\" > \"Run anyway\").", "",
             f"Source of this release: https://github.com/{repo}/tree/v{version} -- documentation: "
             f"https://github.com/{repo}#readme", ""]

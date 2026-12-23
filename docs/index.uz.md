@@ -24,7 +24,7 @@ ko'rsatilgan, pastki qatorda shu yozilgan.*
   taxminan **3 soniyada** tayyor bo'ladi; 10 million yozuv 400 MB dan kam RAM bilan **77 soniyada** tartiblanadi.
 - **Asl fayl hech qachon o'zgartirilmaydi.** Tahrirlar alohida qatlamda turadi; saqlash faylni
   atomik almashtiradi va standart bo'yicha `.bak` zaxira nusxasini saqlab qoladi.
-- **Oflayn va maxfiy.** Telemetriya ham, tarmoqqa kirish ham yo'q — ma'lumotlaringiz hech qachon qurilmangizdan chiqmaydi.
+- **Oflayn va maxfiy.** Telemetriya yo'q — ma'lumotlaringiz hech qachon qurilmangizdan chiqmaydi. Yangi versiya faqat ruxsatingiz bilan tekshiriladi.
 - **Tez yadro, qulay asboblar.** Sof Python fallback bilan Rust yadro, PySide6 desktop
   oynasi va skript yoziladigan CLI.
 
