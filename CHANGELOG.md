@@ -5,6 +5,10 @@ All notable changes to jsonreshape are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] — 2026-12-23
+
+The program starts in the system language.
+
 ### Changed
 - The GUI and the CLI start in the system language (Uzbek or Russian; English for every other one) until a language
   is saved in the settings; they always started in Uzbek before. `--lang`, `JSONRESHAPE_LANG` and a saved language
@@ -152,6 +156,7 @@ compare with the state at the end of stage 6 (2026-10-19).
 - The Windows executables and the installer are not code-signed (SmartScreen warns on the first start); the macOS
   bundle is neither signed nor notarized (allow it once in System Settings → Privacy & Security).
 
-[Unreleased]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Erkinbek/jsonreshape/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Erkinbek/jsonreshape/releases/tag/v0.1.0
